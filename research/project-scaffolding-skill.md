@@ -1,6 +1,6 @@
 ---
 date: 2026-12-04
-status: open
+status: resolved
 ---
 
 # Purpose
@@ -115,11 +115,12 @@ existing CI job when it runs. Do not download tools or build a test
 wrapper for Windows PowerShell 5.1. Report Git Bash on Windows as Windows,
 not Linux. Do not claim a platform passed without testing it.
 
-## Open work
+## Implementation
 
-- Choose the skill name and its repository location
-- Decide how the skill handles missing target directories and unavailable
-  shell or filesystem access
-- Test skill discovery, installation, and scaffold behavior across the
-  intended agent and operating-system environments where available
-- Update `README.md` after the skill exists
+The skill is `skills/creating-data-projects/SKILL.md`. It requires an
+existing target and reports when shell or filesystem access is absent.
+`README.md` explains skill installation. The plan records the checks
+and any platform limits.
+
+- Untested: Linux and macOS platform behavior
+- Untested: the PowerShell 7 test suite because `pwsh` is unavailable

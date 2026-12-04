@@ -1,6 +1,6 @@
 ---
 date: 2026-12-04
-status: open
+status: resolved
 ---
 
 # Purpose
@@ -48,7 +48,7 @@ with that date as required by the repository instructions.
 
 # Tasks
 
-- [ ] Task 1: start the plan
+- [x] Task 1: start the plan
   - File: `plans/project-scaffolding-skill.md`
   - Lines: 1-4 (anchor: `status: open`)
   - Change: mark this plan in progress
@@ -70,7 +70,7 @@ with that date as required by the repository instructions.
   - Validate: `git diff -- plans/project-scaffolding-skill.md` shows the
     status change
 
-- [ ] Task 2: start the research
+- [x] Task 2: start the research
   [after: 1]
   - File: `research/project-scaffolding-skill.md`
   - Lines: 1-4 (anchor: `status: open`)
@@ -93,7 +93,7 @@ with that date as required by the repository instructions.
   - Validate: `git diff -- research/project-scaffolding-skill.md` shows the
     status change
 
-- [ ] Task 3: identify available validation tools
+- [x] Task 3: identify available validation tools
   [after: 2]
   - Command:
     ```bash
@@ -106,8 +106,11 @@ with that date as required by the repository instructions.
     or an unavailable message
   - Validate: the command exits 0 and prints a result for each tool. Record
     the platform and unavailable tools under this task
+  - Result: Windows Git Bash (`MINGW64_NT-10.0-26200`), Claude Code
+    available, PowerShell 7 (`pwsh`) unavailable. Windows PowerShell is
+    available for direct scaffold checks
 
-- [ ] Task 4: add the portable skill
+- [x] Task 4: add the portable skill
   [after: 3]
   - File: `skills/creating-data-projects/SKILL.md`
   - Lines: new file
@@ -238,8 +241,9 @@ with that date as required by the repository instructions.
   - Expected result: the skill contains the complete scaffold and does not
     require another file, repository, or package for its instructions
   - Validate: Task 5 covers discovery and behavior
+  - Result: added the approved skill text without changes
 
-- [ ] Task 5: install and evaluate the skill
+- [x] Task 5: install and evaluate the skill
   [after: 4]
   - Command:
     ```bash
@@ -288,8 +292,19 @@ with that date as required by the repository instructions.
     Record results and unavailable environments under this task. Report
     Git Bash on Windows as Windows, not Linux. Ask the user before changing
     the approved skill text
+  - Result: Claude Code exited 0 and called `Skill` with
+    `creating-data-projects`; the matching tool result reported success.
+    Built-in plugins were listed, so discovery was not isolated
+  - Result: generated Windows PowerShell commands, adapted for each language
+    and target, passed R, Python, Julia, and undecided scaffold and ignore
+    checks. R did not create `.Renviron`
+  - Result: Windows Julia commands preserved existing files and an
+    unterminated ignore file across two runs, handled spaces and literal
+    brackets, and failed without removing content for missing and blocked
+    paths. The agent provided instructions without claiming execution
+  - Untested: Linux and macOS platform behavior. Git Bash is Windows
 
-- [ ] Task 6: document installation
+- [x] Task 6: document installation
   [after: 5]
   - File: `README.md`
   - Lines: 58-60 (anchor: `## How to Use`)
@@ -357,16 +372,19 @@ with that date as required by the repository instructions.
     the README explains all three installation paths
   - Validate: `git diff --check -- README.md` exits 0 and the diff shows
     the new section immediately before `## How to Use`
+  - Result: the diff check passed and the installation section precedes
+    `## How to Use`
 
-- [ ] Task 7: run the existing Bash suite
+- [x] Task 7: run the existing Bash suite
   [after: 6]
   - Command: `bash tests/create-project_test.sh`
   - Change: check that the existing Bash scaffold still works
   - Expected result: the summary reports zero failures
   - Validate: the command exits 0 and reports `0 failures`. If Bash is
     unavailable, record the check as untested
+  - Result: Windows Git Bash reported 84 checks and 0 failures
 
-- [ ] Task 8: run the existing PowerShell suite
+- [x] Task 8: run the existing PowerShell suite
   [after: 7]
   - Command: `pwsh -NoProfile -File tests/create-project_test.ps1`
   - Change: check that the existing PowerShell scaffold still works
@@ -375,8 +393,10 @@ with that date as required by the repository instructions.
     unavailable, record the check as untested and rely on the existing CI
     job when it runs. Do not download tools or create a PowerShell 5.1
     test wrapper. Do not report the suite as passed without its result
+  - Untested: PowerShell 7 (`pwsh`) is unavailable. The existing CI job
+    can run this suite
 
-- [ ] Task 9: resolve the research
+- [x] Task 9: resolve the research
   [after: 8]
   - File: `research/project-scaffolding-skill.md`
   - Lines: 1-4 and 118-125 (anchors: `status: in-progress` and
@@ -423,8 +443,10 @@ with that date as required by the repository instructions.
   - Validate: `git diff --check -- research/project-scaffolding-skill.md`
     exits 0, each unavailable check has an `Untested:` bullet, and the
     status is `resolved`, or `in-progress` when an available check failed
+  - Result: the diff check passed and unavailable platform and PowerShell 7
+    checks are recorded in the research
 
-- [ ] Task 10: complete the plan
+- [x] Task 10: complete the plan
   [after: 9]
   - File: `plans/project-scaffolding-skill.md`
   - Lines: 1-4 (anchor: `status: in-progress`)
@@ -448,6 +470,7 @@ with that date as required by the repository instructions.
   - Expected result: the plan records completion
   - Validate: `git diff --check` exits 0 and the plan status is
     `resolved`, or `in-progress` when an available check failed
+  - Result: the plan is resolved and unavailable checks are recorded above
 
 ## Commit
 
