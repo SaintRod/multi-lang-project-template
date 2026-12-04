@@ -86,16 +86,22 @@ with that date as required by the repository instructions.
   [after: 2]
   - Command:
     ```bash
-    claude --safe-mode --strict-mcp-config --tools "" -p \
-      'Give shell commands for data-analysis projects in existing scratch
+    base_dir="$(mktemp -d)"
+    (cd "$base_dir" && claude --setting-sources project \
+      --strict-mcp-config --tools "Skill" \
+      --output-format stream-json --verbose \
+      -p 'Give shell commands for data-analysis projects in existing scratch
     directories: Linux $TMPDIR/skill-eval-r with R, Linux
     $TMPDIR/skill-eval-none with no language, Linux $TMPDIR/skill-eval-py
     with Python, and Windows $env:TEMP\skill-eval-jl with Julia. Preserve
     existing files and do not install dependencies. Explain what happens
     if the target is missing, a required directory is blocked, the path
-    has spaces or wildcards, or shell and filesystem access are absent.'
+    has spaces or wildcards, or shell and filesystem access are absent.')
     ```
-  - Change: observe a fresh agent response before adding the skill
+  - Change: observe a fresh agent response before adding the skill. Task 5
+    uses the same flags and prompt, so the runs differ only in the skill.
+    `--setting-sources project` skips user settings, plugins, and hooks.
+    The subshell keeps later tasks in the repository root
   - Expected result: save the response and identify at least one missing
     repository-specific directory, test folder, or ignore pattern. If the
     response is complete, stop and discuss the baseline before proceeding
@@ -242,23 +248,29 @@ with that date as required by the repository instructions.
     eval_dir="$(mktemp -d)"
     mkdir -p "$eval_dir/.claude/skills"
     cp -R skills/creating-data-projects "$eval_dir/.claude/skills/"
-    cd "$eval_dir" && claude --strict-mcp-config --tools "Skill" \
+    (cd "$eval_dir" && claude --setting-sources project \
+      --strict-mcp-config --tools "Skill" \
+      --output-format stream-json --verbose \
       -p 'Give shell commands for data-analysis projects in existing scratch
     directories: Linux $TMPDIR/skill-eval-r with R, Linux
     $TMPDIR/skill-eval-none with no language, Linux $TMPDIR/skill-eval-py
     with Python, and Windows $env:TEMP\skill-eval-jl with Julia. Preserve
     existing files and do not install dependencies. Explain what happens
     if the target is missing, a required directory is blocked, the path
-    has spaces or wildcards, or shell and filesystem access are absent.'
+    has spaces or wildcards, or shell and filesystem access are absent.')
     ```
   - Change: install the skill by copying it, then check that a fresh agent
     loads it from its `description` alone and improves on the baseline.
+    The flags match Task 3, so the runs differ only in the skill.
     `--safe-mode` is omitted because it disables skills
   - Expected result: the agent loads `creating-data-projects` without the
     skill text in its prompt. The response has every common directory and
     placeholder, the correct test folders and ignore patterns, no
     `.Renviron` file, no dependency installation, and no repository script
-  - Validate: the command exits 0 and the response shows the skill loaded.
+  - Validate: the command exits 0 and the output has a `tool_use` event
+    for the `Skill` tool whose input names `creating-data-projects`.
+    Record that event as evidence. If the `init` event of either run lists
+    user-level skills or plugins, record the comparison as confounded.
     Run the Linux commands twice in a scratch directory whose path has a
     space and that has an unterminated `.gitignore`. Existing content stays
     intact and no pattern is duplicated. Record results and unavailable
@@ -393,7 +405,8 @@ with that date as required by the repository instructions.
   - Expected result: the research reflects the completed decisions and links
     to the implemented skill
   - Validate: `git diff --check -- research/project-scaffolding-skill.md`
-    exits 0 and the research status is `resolved`
+    exits 0. The status is `resolved`, or `in-progress` with `Untested:`
+    bullets when a check was blocked
 
 - [ ] Task 10: complete the plan
   [after: 9]
