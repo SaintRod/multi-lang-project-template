@@ -57,6 +57,57 @@ Below are some examples.
     - [ProjectTemplate](https://github.com/KentonWhite/ProjectTemplate?tab=readme-ov-file)
     - [GitHub User](https://github.com/Pakillo/template)
 
+## Agent skill
+
+The `creating-data-projects` skill helps agents create this project
+structure. The skill does not require the scaffold scripts. It does
+not initialize `renv` or create `.Renviron`.
+
+The skill is in `skills/creating-data-projects/SKILL.md`. Agents can
+read it when they create an R, Python, Julia, or language-independent
+data-analysis project.
+
+### Install by copying
+
+Copy the `skills/creating-data-projects` folder into your agent's
+skills directory. For Claude Code, use `.claude/skills/` in a project
+or `~/.claude/skills/` for all projects. This needs no extra tools.
+
+### Install with npx skills
+
+If you have Node.js 22.20 or later, you can use the `skills` installer
+instead. Run this command from the project where you want the skill:
+
+```bash
+npx skills add SaintRod/multi-lang-project-template
+```
+
+Select `creating-data-projects` and the coding agents that you use,
+such as Codex or Claude Code. The installer adds the skill to the
+current project. Add `-g` to make it available across projects. The
+GitHub command finds the skill after the change reaches that source.
+
+To install from a local checkout, run this command in that checkout:
+
+```bash
+npx skills add . --skill creating-data-projects
+```
+
+This command installs to the checkout by default. Add `-g` to make
+the skill available across projects.
+
+### Install in Claude Desktop
+
+Create a ZIP file that contains the `creating-data-projects` folder
+at its root. In Claude Desktop, open Customize > Skills, select the
+add button, and choose Create skill > Upload a skill. Upload the ZIP.
+Enable code execution and the skill if needed. Organization policies
+can limit uploads or code execution.
+
+Claude Desktop account skills use a separate installation path from
+the local coding-agent installer. File access depends on the active
+Claude environment and the permissions you grant.
+
 ## How to Use
 
 1. git clone repo
