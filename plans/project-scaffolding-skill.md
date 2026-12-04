@@ -474,6 +474,6 @@ with that date as required by the repository instructions.
 
 ## Commit
 
-- [ ] Follow the worktree safety rules and commit the relevant files,
+- [x] Follow the worktree safety rules and commit the relevant files,
   including the plan file
 - [ ] Do not push. The user starts Roborev review manually
