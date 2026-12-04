@@ -12,9 +12,9 @@ how to install it. The design is in
 
 The skill is `skills/creating-data-projects/SKILL.md`. It will give agents
 the directory and ignore patterns they need without using this repository
-or its scripts. The README will explain `npx skills add` and Claude
-Desktop installation. The existing scripts and their behavior are out of
-scope.
+or its scripts. The README will explain copying the skill folder,
+`npx skills add`, and Claude Desktop installation. Do not assume `npx` is
+installed. The existing scripts and their behavior are out of scope.
 
 The selected behavior is to require an existing target directory, as the
 current scripts do. If the target is missing, ask the user to create it or
@@ -233,14 +233,16 @@ with that date as required by the repository instructions.
     ````
   - Expected result: the skill contains the complete scaffold and does not
     require another file, repository, or package for its instructions
-  - Validate: `npx skills add . --list` lists `creating-data-projects`
+  - Validate: Task 5 covers discovery and behavior
 
-- [ ] Task 5: evaluate the skill against the baseline
+- [ ] Task 5: install the skill and evaluate it against the baseline
   [after: 4]
   - Command:
     ```bash
-    claude --safe-mode --strict-mcp-config --tools "" \
-      --append-system-prompt "$(cat skills/creating-data-projects/SKILL.md)" \
+    eval_dir="$(mktemp -d)"
+    mkdir -p "$eval_dir/.claude/skills"
+    cp -R skills/creating-data-projects "$eval_dir/.claude/skills/"
+    cd "$eval_dir" && claude --strict-mcp-config --tools "Skill" \
       -p 'Give shell commands for data-analysis projects in existing scratch
     directories: Linux $TMPDIR/skill-eval-r with R, Linux
     $TMPDIR/skill-eval-none with no language, Linux $TMPDIR/skill-eval-py
@@ -249,19 +251,19 @@ with that date as required by the repository instructions.
     if the target is missing, a required directory is blocked, the path
     has spaces or wildcards, or shell and filesystem access are absent.'
     ```
-  - Change: compare a fresh agent response with the baseline
-  - Expected result: all four responses include every common directory and
+  - Change: install the skill by copying it, then check that a fresh agent
+    loads it from its `description` alone and improves on the baseline.
+    `--safe-mode` is omitted because it disables skills
+  - Expected result: the agent loads `creating-data-projects` without the
+    skill text in its prompt. The response has every common directory and
     placeholder, the correct test folders and ignore patterns, no
     `.Renviron` file, no dependency installation, and no repository script
-  - Validate: the command exits 0. Inspect the response and record each
-    scenario and result under this task. Inspect commands for safe quoting
-    and preservation before running them in isolated scratch directories.
-    In scratch tests, rerun the commands over existing files and an
-    unterminated `.gitignore`. Verify content remains intact, patterns are
-    on separate lines, and no patterns are duplicated. Test a blocked
-    directory and a path with spaces. Record unavailable environments or
-    failures; do not mark them as passed. Ask the user before changing the
-    approved skill text
+  - Validate: the command exits 0 and the response shows the skill loaded.
+    Run the Linux commands twice in a scratch directory whose path has a
+    space and that has an unterminated `.gitignore`. Existing content stays
+    intact and no pattern is duplicated. Record results and unavailable
+    environments under this task; do not mark them as passed. Ask the user
+    before changing the approved skill text
 
 - [ ] Task 6: document installation
   [after: 5]
@@ -284,10 +286,16 @@ with that date as required by the repository instructions.
     read it when they create an R, Python, Julia, or language-independent
     data-analysis project.
 
+    ### Install by copying
+
+    Copy the `skills/creating-data-projects` folder into your agent's
+    skills directory. For Claude Code, use `.claude/skills/` in a project
+    or `~/.claude/skills/` for all projects. This needs no extra tools.
+
     ### Install with npx skills
 
-    Install Node.js 22.20 or later. Run this command from the project where
-    you want to use the skill:
+    If you have Node.js 22.20 or later, you can use the `skills` installer
+    instead. Run this command from the project where you want the skill:
 
     ```bash
     npx skills add SaintRod/multi-lang-project-template
@@ -322,39 +330,34 @@ with that date as required by the repository instructions.
     ## How to Use
     ````
   - Expected result: the existing script instructions remain intact and
-    the README explains both installation paths
+    the README explains all three installation paths
   - Validate: `git diff --check -- README.md` exits 0 and the diff shows
     the new section immediately before `## How to Use`
 
-- [ ] Task 7: verify local discovery
+- [ ] Task 7: run the existing Bash suite
   [after: 6]
-  - Command: `npx skills add . --list`
-  - Change: check that the installer can discover the local skill
-  - Expected result: the output lists `creating-data-projects`
-  - Validate: the command exits 0 and names the skill. This does not prove
-    that the published GitHub source already includes it
-
-- [ ] Task 8: run the existing Bash suite
-  [after: 7]
   - Command: `bash tests/create-project_test.sh`
   - Change: check that the existing Bash scaffold still works
   - Expected result: the summary reports zero failures
   - Validate: the command exits 0 and reports `0 failures`
 
-- [ ] Task 9: run the existing PowerShell suite
-  [after: 8]
+- [ ] Task 8: run the existing PowerShell suite
+  [after: 7]
   - Command: `pwsh -NoProfile -File tests/create-project_test.ps1`
   - Change: check that the existing PowerShell scaffold still works
   - Expected result: the summary reports zero failures
   - Validate: the command exits 0 and reports `0 failures`. If `pwsh` is
     unavailable, record the blocker and do not report the suite as passed
 
-- [ ] Task 10: resolve the research
-  [after: 9]
+- [ ] Task 9: resolve the research
+  [after: 8]
   - File: `research/project-scaffolding-skill.md`
   - Lines: 1-4 and 94-101 (anchors: `status: in-progress` and
     `## Open work`)
-  - Change: record the implementation and resolve the research
+  - Change: record the implementation and resolve the research only if
+    Tasks 3-8 passed or were deferred with the user's agreement. Otherwise
+    keep `status: in-progress`. Append each blocked or deferred check to
+    the Implementation section as an `Untested:` bullet
   - Before:
     ```yaml
     ---
@@ -392,8 +395,8 @@ with that date as required by the repository instructions.
   - Validate: `git diff --check -- research/project-scaffolding-skill.md`
     exits 0 and the research status is `resolved`
 
-- [ ] Task 11: complete the plan
-  [after: 10]
+- [ ] Task 10: complete the plan
+  [after: 9]
   - File: `plans/project-scaffolding-skill.md`
   - Lines: 1-4 (anchor: `status: in-progress`)
   - Change: mark the plan resolved after all tasks pass or are explicitly
