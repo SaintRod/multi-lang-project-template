@@ -13,8 +13,9 @@ how to install it. The design is in
 Follow `superpowers:using-superpowers` throughout implementation. If its
 content is already loaded, do not load it again. Before each response or
 action, identify and invoke relevant skills. Announce each skill and its
-purpose. Before entering plan mode, use brainstorming if it has not
-already been done. Apply process skills before implementation skills.
+purpose. This approved plan and `research/project-scaffolding-skill.md`
+satisfy brainstorming; do not write new specs or plans. Apply process
+skills before implementation skills.
 Track skill checklists under the related plan tasks. Follow user and
 repository instructions when they conflict with a skill.
 
