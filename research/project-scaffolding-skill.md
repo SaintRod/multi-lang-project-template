@@ -91,6 +91,22 @@ The self-contained approach avoids an external script dependency, but
 the skill can drift from the scripts as either changes. Future work must
 compare its scaffold and ignore entries with the repository defaults.
 
+## Validation decisions
+
+Test the skill's generated commands in scratch directories. Check that
+they preserve existing content, handle blocked and missing paths, and do
+not add duplicate ignore entries on a second run. Test discovery when
+Claude Code and authentication are available. Record unavailable checks
+without reporting them as passed. A separate baseline agent run is not
+required.
+
+The existing script tests do not test the new skill. Run the Bash suite
+when Bash is available. Run the PowerShell suite when PowerShell 7 is
+available. If `pwsh` is unavailable, record that limit and rely on the
+existing CI job when it runs. Do not download tools or build a test
+wrapper for Windows PowerShell 5.1. Report Git Bash on Windows as Windows,
+not Linux. Do not claim a platform passed without testing it.
+
 ## Open work
 
 - Choose the skill name and its repository location

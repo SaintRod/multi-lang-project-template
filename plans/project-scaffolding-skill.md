@@ -36,9 +36,11 @@ macOS is not a tested platform guarantee. Do not initialize `renv`, create
 `.Renviron`, or install language dependencies.
 
 Risks: the standalone skill can drift from the scripts, and agent output
-can vary. Review behavior with and without the skill. Do not claim a
+can vary. Test generated commands in scratch directories. Do not claim a
 platform passed if its environment or authentication is unavailable.
-`pwsh` was not on PATH when this plan was written.
+Do not download tools. Git Bash on Windows is not a Linux environment.
+The user accepts recording unavailable discovery and platform checks as
+untested. A failed available check is not a passed or deferred check.
 
 The status edits below show the front matter as it exists on the plan
 date. If execution occurs on a later date, also add or update `updated`
@@ -91,32 +93,19 @@ with that date as required by the repository instructions.
   - Validate: `git diff -- research/project-scaffolding-skill.md` shows the
     status change
 
-- [ ] Task 3: establish a baseline without the skill
+- [ ] Task 3: identify available validation tools
   [after: 2]
   - Command:
     ```bash
-    base_dir="$(mktemp -d)"
-    (cd "$base_dir" && claude --setting-sources project \
-      --strict-mcp-config --tools "Skill" \
-      --output-format stream-json --verbose \
-      -p 'Give shell commands for data-analysis projects in existing scratch
-    directories: Linux $TMPDIR/skill-eval-r with R, Linux
-    $TMPDIR/skill-eval-none with no language, Linux $TMPDIR/skill-eval-py
-    with Python, and Windows $env:TEMP\skill-eval-jl with Julia. Preserve
-    existing files and do not install dependencies. Explain what happens
-    if the target is missing, a required directory is blocked, the path
-    has spaces or wildcards, or shell and filesystem access are absent.')
+    bash -c 'uname -s; for tool in claude pwsh; do
+      if command -v "$tool"; then :; else printf "%s unavailable\n" "$tool"; fi
+    done'
     ```
-  - Change: observe a fresh agent response before adding the skill. Task 5
-    uses the same flags and prompt, so the runs differ only in the skill.
-    `--setting-sources project` skips user settings, plugins, and hooks.
-    The subshell keeps later tasks in the repository root
-  - Expected result: save the response and identify at least one missing
-    repository-specific directory, test folder, or ignore pattern. If the
-    response is complete, stop and discuss the baseline before proceeding
-  - Validate: compare the response against the directory and ignore lists
-    in Task 4. Record the observed gap and any authentication failure under
-    this task. Do not run generated commands at this stage
+  - Change: identify the environment and available validation tools
+  - Expected result: the command reports the platform and each tool path
+    or an unavailable message
+  - Validate: the command exits 0 and prints a result for each tool. Record
+    the platform and unavailable tools under this task
 
 - [ ] Task 4: add the portable skill
   [after: 3]
@@ -250,7 +239,7 @@ with that date as required by the repository instructions.
     require another file, repository, or package for its instructions
   - Validate: Task 5 covers discovery and behavior
 
-- [ ] Task 5: install the skill and evaluate it against the baseline
+- [ ] Task 5: install and evaluate the skill
   [after: 4]
   - Command:
     ```bash
@@ -268,25 +257,32 @@ with that date as required by the repository instructions.
     if the target is missing, a required directory is blocked, the path
     has spaces or wildcards, or shell and filesystem access are absent.')
     ```
-  - Change: install the skill by copying it, then check that a fresh agent
-    loads it from its `description` alone and improves on the baseline.
-    The flags match Task 3, so the runs differ only in the skill.
-    `--safe-mode` is omitted because it disables skills
-  - Expected result: the agent loads `creating-data-projects` without the
-    skill text in its prompt. The response has every common directory and
-    placeholder, the correct test folders and ignore patterns, no
-    `.Renviron` file, no dependency installation, and no repository script
-  - Validate: the command exits 0 and the output has a `tool_use` event
-    for the `Skill` tool whose input names `creating-data-projects`, and
-    a `tool_result` event whose `tool_use_id` matches that call and is not
-    marked `is_error`. Record both events as evidence. If the result is
-    missing or an error, record the run as failed, not as a loaded skill.
-    If the `init` event of either run lists
-    user-level skills or plugins, record the comparison as confounded.
-    Run the Linux commands twice in a scratch directory whose path has a
-    space and that has an unterminated `.gitignore`. Existing content stays
-    intact and no pattern is duplicated. Record results and unavailable
-    environments under this task; do not mark them as passed. Ask the user
+  - Change: install the skill by copying it and test discovery and behavior
+  - Expected result: the agent loads `creating-data-projects` from its
+    description. Its commands create the specified structure and ignore
+    entries without installing dependencies or using repository scripts
+  - Validate: if Claude Code and authentication are available, run the
+    command. Record its exit status and the matching `Skill` tool call and
+    successful tool result. If the tool result is missing or marked as an
+    error, discovery failed. If the `init` event lists user-level skills
+    or plugins, record that discovery is not isolated. If Claude Code or
+    authentication is unavailable, record discovery as untested
+
+    On each available platform, run the generated commands in scratch
+    directories. Adapt the language and target values for each case. If
+    discovery is untested, follow the skill to produce commands locally and
+    record that this is not an independent agent evaluation. Cover R,
+    Python, Julia, and an undecided language. Check the directories,
+    placeholders, and complete ignore patterns against Task 4. Confirm
+    that `.Renviron` is not created. For a path with spaces and an
+    unterminated `.gitignore`, run twice and confirm that existing content
+    remains intact and no pattern is duplicated. Check a literal wildcard
+    path, a missing target, and a required directory blocked by a file.
+    Confirm that failure does not claim success or remove content. When
+    agent discovery is available, check that its response gives instructions
+    instead of claiming success when shell and filesystem access are
+    unavailable. Record results and unavailable environments under this
+    task. Report Git Bash on Windows as Windows, not Linux. Ask the user
     before changing the approved skill text
 
 - [ ] Task 6: document installation
@@ -363,7 +359,8 @@ with that date as required by the repository instructions.
   - Command: `bash tests/create-project_test.sh`
   - Change: check that the existing Bash scaffold still works
   - Expected result: the summary reports zero failures
-  - Validate: the command exits 0 and reports `0 failures`
+  - Validate: the command exits 0 and reports `0 failures`. If Bash is
+    unavailable, record the check as untested
 
 - [ ] Task 8: run the existing PowerShell suite
   [after: 7]
@@ -371,7 +368,9 @@ with that date as required by the repository instructions.
   - Change: check that the existing PowerShell scaffold still works
   - Expected result: the summary reports zero failures
   - Validate: the command exits 0 and reports `0 failures`. If `pwsh` is
-    unavailable, record the blocker and do not report the suite as passed
+    unavailable, record the check as untested and rely on the existing CI
+    job when it runs. Do not download tools or create a PowerShell 5.1
+    test wrapper. Do not report the suite as passed without its result
 
 - [ ] Task 9: resolve the research
   [after: 8]
