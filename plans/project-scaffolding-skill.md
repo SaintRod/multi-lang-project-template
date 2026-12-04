@@ -380,7 +380,8 @@ with that date as required by the repository instructions.
   - Change: record the implementation and resolve the research unless an
     available check failed. Unavailable checks count as deferred under the
     Purpose's acceptance; append each to the Implementation section as an
-    `Untested:` bullet
+    `Untested:` bullet. If an available check failed, keep
+    `status: in-progress` and record the failure under the failed task
   - Before:
     ```yaml
     ---
@@ -416,15 +417,16 @@ with that date as required by the repository instructions.
   - Expected result: the research reflects the completed decisions and links
     to the implemented skill
   - Validate: `git diff --check -- research/project-scaffolding-skill.md`
-    exits 0, the status is `resolved`, and each unavailable check has an
-    `Untested:` bullet
+    exits 0, each unavailable check has an `Untested:` bullet, and the
+    status is `resolved`, or `in-progress` when an available check failed
 
 - [ ] Task 10: complete the plan
   [after: 9]
   - File: `plans/project-scaffolding-skill.md`
   - Lines: 1-4 (anchor: `status: in-progress`)
   - Change: mark the plan resolved unless an available check failed;
-    untested checks count as deferred under the Purpose's acceptance
+    untested checks count as deferred under the Purpose's acceptance. If
+    an available check failed, keep `status: in-progress`
   - Before:
     ```yaml
     ---
@@ -440,7 +442,8 @@ with that date as required by the repository instructions.
     ---
     ```
   - Expected result: the plan records completion
-  - Validate: `git diff --check` exits 0 and the plan status is `resolved`
+  - Validate: `git diff --check` exits 0 and the plan status is
+    `resolved`, or `in-progress` when an available check failed
 
 ## Commit
 
