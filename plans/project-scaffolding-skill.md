@@ -375,12 +375,12 @@ with that date as required by the repository instructions.
 - [ ] Task 9: resolve the research
   [after: 8]
   - File: `research/project-scaffolding-skill.md`
-  - Lines: 1-4 and 94-101 (anchors: `status: in-progress` and
+  - Lines: 1-4 and 110-117 (anchors: `status: in-progress` and
     `## Open work`)
-  - Change: record the implementation and resolve the research only if
-    Tasks 3-8 passed or were deferred with the user's agreement. Otherwise
-    keep `status: in-progress`. Append each blocked or deferred check to
-    the Implementation section as an `Untested:` bullet
+  - Change: record the implementation and resolve the research unless an
+    available check failed. Unavailable checks count as deferred under the
+    Purpose's acceptance; append each to the Implementation section as an
+    `Untested:` bullet
   - Before:
     ```yaml
     ---
@@ -416,15 +416,15 @@ with that date as required by the repository instructions.
   - Expected result: the research reflects the completed decisions and links
     to the implemented skill
   - Validate: `git diff --check -- research/project-scaffolding-skill.md`
-    exits 0. The status is `resolved`, or `in-progress` with `Untested:`
-    bullets when a check was blocked
+    exits 0, the status is `resolved`, and each unavailable check has an
+    `Untested:` bullet
 
 - [ ] Task 10: complete the plan
   [after: 9]
   - File: `plans/project-scaffolding-skill.md`
   - Lines: 1-4 (anchor: `status: in-progress`)
-  - Change: mark the plan resolved after all tasks pass or are explicitly
-    deferred with the user's agreement
+  - Change: mark the plan resolved unless an available check failed;
+    untested checks count as deferred under the Purpose's acceptance
   - Before:
     ```yaml
     ---
