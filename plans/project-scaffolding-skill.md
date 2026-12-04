@@ -268,22 +268,26 @@ with that date as required by the repository instructions.
     or plugins, record that discovery is not isolated. If Claude Code or
     authentication is unavailable, record discovery as untested
 
-    On each available platform, run the generated commands in scratch
-    directories. Adapt the language and target values for each case. If
-    discovery is untested, follow the skill to produce commands locally and
-    record that this is not an independent agent evaluation. Cover R,
-    Python, Julia, and an undecided language. Check the directories,
-    placeholders, and complete ignore patterns against Task 4. Confirm
-    that `.Renviron` is not created. For a path with spaces and an
-    unterminated `.gitignore`, run twice and confirm that existing content
-    remains intact and no pattern is duplicated. Check a literal wildcard
-    path, a missing target, and a required directory blocked by a file.
-    Confirm that failure does not claim success or remove content. When
-    agent discovery is available, check that its response gives instructions
-    instead of claiming success when shell and filesystem access are
-    unavailable. Record results and unavailable environments under this
-    task. Report Git Bash on Windows as Windows, not Linux. Ask the user
-    before changing the approved skill text
+    Run the generated commands in scratch directories. Adapt the language
+    and target for each case. If discovery is untested, follow the skill to
+    produce commands locally. Record that this is not an independent agent
+    evaluation. Cover R, Python, Julia,
+    and an undecided language once across the available platforms. For each
+    choice, check the directories, placeholders, and complete ignore
+    patterns against Task 4. Confirm that R does not create `.Renviron`.
+
+    On each available platform, use one language for the safety cases.
+    For a path with spaces and an unterminated `.gitignore`, run twice.
+    Confirm that existing content remains intact and no pattern is
+    duplicated. Check a literal wildcard path, a missing target, and a
+    required directory blocked by a file. On Windows, use a legal name such
+    as `project[ab]`, not one containing `*` or `?`. Confirm that failure
+    does not claim success or remove content. When agent discovery is
+    available, check that its response gives instructions instead of
+    claiming success when shell and filesystem access are unavailable.
+    Record results and unavailable environments under this task. Report
+    Git Bash on Windows as Windows, not Linux. Ask the user before changing
+    the approved skill text
 
 - [ ] Task 6: document installation
   [after: 5]
@@ -375,7 +379,7 @@ with that date as required by the repository instructions.
 - [ ] Task 9: resolve the research
   [after: 8]
   - File: `research/project-scaffolding-skill.md`
-  - Lines: 1-4 and 110-117 (anchors: `status: in-progress` and
+  - Lines: 1-4 and 118-125 (anchors: `status: in-progress` and
     `## Open work`)
   - Change: record the implementation and resolve the research unless an
     available check failed. Unavailable checks count as deferred under the

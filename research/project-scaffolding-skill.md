@@ -93,12 +93,20 @@ compare its scaffold and ignore entries with the repository defaults.
 
 ## Validation decisions
 
-Test the skill's generated commands in scratch directories. Check that
-they preserve existing content, handle blocked and missing paths, and do
-not add duplicate ignore entries on a second run. Test discovery when
-Claude Code and authentication are available. Record unavailable checks
-without reporting them as passed. A separate baseline agent run is not
-required.
+Test the skill's generated commands in scratch directories. Test R, Python,
+Julia, and an undecided language once across the available platforms.
+Check directories, placeholder files, and ignore entries for each choice.
+Make sure that R does not create `.Renviron`.
+
+On each available platform, use one language for the safety cases. Check
+that commands preserve existing content, handle blocked and missing paths,
+and do not add duplicate ignore entries on a second run. Test paths with
+spaces and literal wildcard characters. On Windows, use a legal name such
+as `project[ab]`, not one containing `*` or `?`.
+
+Test discovery when Claude Code and authentication are available. Record
+unavailable checks without reporting them as passed. A separate baseline
+agent run is not required.
 
 The existing script tests do not test the new skill. Run the Bash suite
 when Bash is available. Run the PowerShell suite when PowerShell 7 is
