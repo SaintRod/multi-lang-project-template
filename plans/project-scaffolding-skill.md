@@ -268,8 +268,11 @@ with that date as required by the repository instructions.
     placeholder, the correct test folders and ignore patterns, no
     `.Renviron` file, no dependency installation, and no repository script
   - Validate: the command exits 0 and the output has a `tool_use` event
-    for the `Skill` tool whose input names `creating-data-projects`.
-    Record that event as evidence. If the `init` event of either run lists
+    for the `Skill` tool whose input names `creating-data-projects`, and
+    a `tool_result` event whose `tool_use_id` matches that call and is not
+    marked `is_error`. Record both events as evidence. If the result is
+    missing or an error, record the run as failed, not as a loaded skill.
+    If the `init` event of either run lists
     user-level skills or plugins, record the comparison as confounded.
     Run the Linux commands twice in a scratch directory whose path has a
     space and that has an unterminated `.gitignore`. Existing content stays
